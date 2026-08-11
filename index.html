@@ -5,34 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>CLA — Timbrature</title>
 <style>
-  :root {
-    --navy: #1A2F4B;
-    --blue: #2563EB;
-    --green: #059669;
-    --red: #DC2626;
-    --orange: #D97706;
-    --gray: #F1F5F9;
-    --text: #0F172A;
-    --sub: #64748B;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
     background: #F8FAFC;
-    color: var(--text);
+    color: #0F172A;
     min-height: 100vh;
   }
   .header {
-    background: var(--navy);
+    background: #1A2F4B;
     padding: 16px 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
   }
   .header h1 { color: white; font-size: 18px; font-weight: 700; }
-  .header p { color: #94A3B8; font-size: 12px; }
+  .header p { color: #94A3B8; font-size: 12px; margin-top: 2px; }
   .content { padding: 20px 16px; max-width: 480px; margin: 0 auto; }
-
   .card {
     background: white;
     border-radius: 12px;
@@ -43,112 +29,58 @@
   .card-title {
     font-size: 13px;
     font-weight: 600;
-    color: var(--sub);
+    color: #64748B;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 12px;
   }
-
   select, input[type="text"] {
     width: 100%;
-    padding: 12px 14px;
+    padding: 14px;
     border: 1.5px solid #E2E8F0;
     border-radius: 8px;
     font-size: 16px;
-    color: var(--text);
+    color: #0F172A;
     background: white;
     appearance: none;
-    margin-bottom: 0;
+    -webkit-appearance: none;
   }
   select:focus, input:focus {
     outline: none;
-    border-color: var(--blue);
+    border-color: #2563EB;
   }
-
-  .status-bar {
-    background: var(--gray);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
-  }
-  .status-bar .label { font-size: 12px; color: var(--sub); margin-bottom: 4px; }
-  .status-bar .value { font-size: 15px; font-weight: 600; color: var(--text); }
-  .status-bar .time { font-size: 13px; color: var(--blue); margin-top: 2px; }
-
-  .btn-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .btn {
-    padding: 18px 12px;
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 500; color: #64748B; margin-bottom: 6px; }
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: #1A2F4B;
+    color: white;
     border: none;
     border-radius: 12px;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 600;
     cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    transition: transform 0.1s, opacity 0.2s;
+    margin-top: 8px;
   }
-  .btn:active { transform: scale(0.97); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn .icon { font-size: 26px; }
-  .btn.entrata { background: #ECFDF5; color: var(--green); border: 2px solid #A7F3D0; }
-  .btn.pausa { background: #FFFBEB; color: var(--orange); border: 2px solid #FDE68A; }
-  .btn.rientro { background: #EFF6FF; color: var(--blue); border: 2px solid #BFDBFE; }
-  .btn.uscita { background: #FEF2F2; color: var(--red); border: 2px solid #FECACA; }
-
-  .btn.active-state { opacity: 1; }
-  .btn.disabled-state { opacity: 0.35; pointer-events: none; }
-
-  .pausa-section {
+  .btn-submit:active { opacity: 0.85; }
+  .btn-submit:disabled { opacity: 0.4; }
+  .pausa-box {
     display: none;
-    margin-bottom: 16px;
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 14px;
   }
-  .pausa-section.visible { display: block; }
-
-  .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 13px; font-weight: 500; color: var(--sub); margin-bottom: 6px; }
-
-  
-
-  .log-section { margin-top: 8px; }
-  .log-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid #F1F5F9;
-    font-size: 14px;
-  }
-  .log-item:last-child { border-bottom: none; }
-  .log-azione { font-weight: 600; }
-  .log-ora { color: var(--sub); font-size: 13px; }
-  .log-empty { color: var(--sub); font-size: 14px; text-align: center; padding: 12px 0; }
-
-  .badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .badge.entrata { background: #ECFDF5; color: var(--green); }
-  .badge.pausa { background: #FFFBEB; color: var(--orange); }
-  .badge.rientro { background: #EFF6FF; color: var(--blue); }
-  .badge.uscita { background: #FEF2F2; color: var(--red); }
-
-
+  .pausa-box.visible { display: block; }
+  .pausa-box label { display: block; font-size: 13px; font-weight: 500; color: #92400E; margin-bottom: 6px; }
   .toast {
     position: fixed;
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--navy);
+    background: #1A2F4B;
     color: white;
     padding: 12px 24px;
     border-radius: 24px;
@@ -160,252 +92,156 @@
     white-space: nowrap;
   }
   .toast.show { opacity: 1; }
-
-  .spinner {
-    display: none;
-    width: 18px;
-    height: 18px;
-    border: 2px solid #ffffff44;
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    margin: 0 auto;
+  .data-bar {
+    background: #EFF6FF;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #2563EB;
+    font-weight: 500;
+    margin-bottom: 16px;
+    text-align: center;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div>
-    <h1>CLA Compressori</h1>
-    <p id="header-data"></p>
-  </div>
+  <h1>CLA Compressori</h1>
+  <p id="header-data"></p>
 </div>
 
 <div class="content">
 
-  <!-- SELEZIONE TECNICO -->
-  <div class="card" id="card-tecnico">
+  <div class="data-bar" id="data-bar"></div>
+
+  <div class="card">
     <div class="card-title">Chi sei?</div>
-    <select id="tecnico" onchange="onTecnicoChange()">
-      <option value="">Seleziona il tuo nome...</option>
-      <option>Lorenzo Chialastri</option>
-      <option>Francesca De Filippis</option>
-      <option>Francesca Pisano</option>
-      <option>Antonio Chialastri</option>
-      <option>Lo Piccolo Giuseppe</option>
-      <option>Giuseppe Argirò</option>
-      <option>Surinder Alunne</option>
-      <option>Malizzi Stefano</option>
-    </select>
-  </div>
-
-  <!-- STATUS ATTUALE -->
-  <div class="status-bar" id="status-bar" style="display:none">
-    <div class="label">Stato attuale</div>
-    <div class="value" id="status-text">—</div>
-    <div class="time" id="status-time"></div>
-  </div>
-
-  <!-- PULSANTI AZIONE -->
-  <div class="btn-grid" id="btn-grid" style="display:none">
-    <button class="btn entrata" id="btn-entrata" onclick="timbra('Entrata')">
-      <span class="icon">🟢</span>
-      Entrata
-    </button>
-    <button class="btn pausa" id="btn-pausa" onclick="mostraPausa()">
-      <span class="icon">☕</span>
-      Inizio pausa
-    </button>
-    <button class="btn rientro" id="btn-rientro" onclick="timbra('Rientro pausa')">
-      <span class="icon">🔵</span>
-      Fine pausa
-    </button>
-    <button class="btn uscita" id="btn-uscita" onclick="timbra('Uscita')">
-      <span class="icon">🔴</span>
-      Uscita
-    </button>
-  </div>
-
-  <!-- SEZIONE PAUSA -->
-  <div class="pausa-section card" id="pausa-section">
-    <div class="card-title">📍 Dove sei durante la pausa?</div>
     <div class="field">
-      <label>Dove sei? (cliente, indirizzo o zona)</label>
-      <input type="text" id="pausa-luogo" placeholder="Es. Cliente Rossi, Latina" oninput="onLuogoInput()">
+      <select id="tecnico" onchange="onAzioneChange()">
+        <option value="">Seleziona il tuo nome...</option>
+        <option>Lorenzo Chialastri</option>
+        <option>Francesca De Filippis</option>
+        <option>Francesca Pisano</option>
+        <option>Antonio Chialastri</option>
+        <option>Lo Piccolo Giuseppe</option>
+        <option>Giuseppe Argirò</option>
+        <option>Surinder Alunne</option>
+        <option>Malizzi Stefano</option>
+      </select>
     </div>
-    <button class="btn entrata" style="width:100%;margin-top:8px;flex-direction:row;gap:8px;justify-content:center" onclick="confermaPausa()">
-      <span>Conferma pausa</span>
-    </button>
   </div>
 
-  <!-- LOG GIORNATA -->
-  <div class="card" id="log-card" style="display:none">
-    <div class="card-title">📋 Timbrature di oggi</div>
-    <div class="log-section" id="log-list"></div>
+  <div class="card">
+    <div class="card-title">Cosa stai timbrando?</div>
+    <div class="field">
+      <select id="azione" onchange="onAzioneChange()">
+        <option value="">Seleziona azione...</option>
+        <option value="Entrata">🟢 Entrata</option>
+        <option value="Inizio pausa">☕ Inizio pausa</option>
+        <option value="Fine pausa">🔵 Fine pausa</option>
+        <option value="Uscita">🔴 Uscita</option>
+      </select>
+    </div>
+
+    <div class="pausa-box" id="pausa-box">
+      <label>📍 Dove sei durante la pausa?</label>
+      <input type="text" id="pausa-luogo" placeholder="Es. Cliente Rossi, Latina">
+    </div>
   </div>
+
+  <button class="btn-submit" id="btn-timbra" onclick="timbra()" disabled>
+    Timbra
+  </button>
 
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKSmLXdNk2onNv_Dc-QMd7SLgZ8kQ3nKQCjt8--DMXXaJZ7SQjO8hWIAQG_Vs9p7o2-A/exec';
-let log = [];
-let ultimaAzione = null;
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKSmLXdNk2onNv_Dc-QMd7SLgZ8kQ3nKQCjt8--DMXXaJZ7SQjO8hWIAQG_Vs9p7o2-A/exec';
 
-// Header data
-const oggi = new Date();
-document.getElementById('header-data').textContent =
-  oggi.toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-
-function onTecnicoChange() {
-  const tec = document.getElementById('tecnico').value;
-  if (!tec) {
-    document.getElementById('status-bar').style.display = 'none';
-    document.getElementById('btn-grid').style.display = 'none';
-    document.getElementById('log-card').style.display = 'none';
-    return;
-  }
-  document.getElementById('status-bar').style.display = 'block';
-  document.getElementById('btn-grid').style.display = 'grid';
-  document.getElementById('log-card').style.display = 'block';
-  aggiornaStato();
-  aggiornaLog();
-}
+var oggi = new Date();
+var dataStr = oggi.toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+document.getElementById('header-data').textContent = dataStr;
+document.getElementById('data-bar').textContent = dataStr.charAt(0).toUpperCase() + dataStr.slice(1);
 
 function ora() {
   return new Date().toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'});
 }
 
-function data() {
-  return oggi.toLocaleDateString('it-IT');
+function dataBreve() {
+  return new Date().toLocaleDateString('it-IT');
 }
 
-function aggiornaStato() {
-  const statusText = document.getElementById('status-text');
-  const statusTime = document.getElementById('status-time');
-  if (!ultimaAzione) {
-    statusText.textContent = 'Non ancora timbrato';
-    statusTime.textContent = '';
+function onAzioneChange() {
+  var tec = document.getElementById('tecnico').value;
+  var azione = document.getElementById('azione').value;
+  var pausaBox = document.getElementById('pausa-box');
+  var btn = document.getElementById('btn-timbra');
+
+  if (azione === 'Inizio pausa') {
+    pausaBox.classList.add('visible');
   } else {
-    statusText.textContent = ultimaAzione.azione;
-    statusTime.textContent = 'alle ' + ultimaAzione.ora;
+    pausaBox.classList.remove('visible');
+    document.getElementById('pausa-luogo').value = '';
   }
-  aggiornaPulsanti();
+
+  btn.disabled = !(tec && azione);
 }
 
-function aggiornaPulsanti() {
-  const azioni = {
-    'Entrata': document.getElementById('btn-entrata'),
-    'Inizio pausa': document.getElementById('btn-pausa'),
-    'Rientro pausa': document.getElementById('btn-rientro'),
-    'Uscita': document.getElementById('btn-uscita'),
-  };
+function timbra() {
+  var tec = document.getElementById('tecnico').value;
+  var azione = document.getElementById('azione').value;
+  var luogo = document.getElementById('pausa-luogo').value.trim();
 
-  // Reset
-  Object.values(azioni).forEach(b => { b.disabled = false; b.className = b.className.split(' ')[0] + ' ' + b.dataset.type; });
-
-  const ua = ultimaAzione ? ultimaAzione.azione : null;
-
-  if (!ua) {
-    // Solo entrata disponibile
-    document.getElementById('btn-pausa').disabled = true;
-    document.getElementById('btn-rientro').disabled = true;
-    document.getElementById('btn-uscita').disabled = true;
-  } else if (ua === 'Entrata' || ua === 'Rientro pausa') {
-    document.getElementById('btn-entrata').disabled = true;
-    document.getElementById('btn-rientro').disabled = true;
-  } else if (ua === 'Inizio pausa') {
-    document.getElementById('btn-entrata').disabled = true;
-    document.getElementById('btn-pausa').disabled = true;
-    document.getElementById('btn-uscita').disabled = true;
-  } else if (ua === 'Uscita') {
-    document.getElementById('btn-pausa').disabled = true;
-    document.getElementById('btn-rientro').disabled = true;
-    document.getElementById('btn-uscita').disabled = true;
-  }
-}
-
-function mostraPausa() {
-  document.getElementById('pausa-section').classList.add('visible');
-  document.getElementById('pausa-luogo').value = '';
-  document.getElementById('pausa-km').value = '';
-  document.getElementById('distanza-info').style.display = 'none';
-  document.getElementById('pausa-luogo').focus();
-}
-
-function onLuogoInput() {}
-
-function confermaPausa() {
-  const luogo = document.getElementById('pausa-luogo').value.trim();
-  if (!luogo) { showToast('⚠ Inserisci dove ti trovi'); return; }
-  document.getElementById('pausa-section').classList.remove('visible');
-  timbra('Inizio pausa', luogo, '', '');
-}
-
-function timbra(azione, luogo, km, buono) {
-  const tec = document.getElementById('tecnico').value;
-  if (!tec) { showToast('⚠ Seleziona il tuo nome'); return; }
-
-  const oraStr = ora();
-  const dataStr = data();
-  const buonoPasto = buono || 'N/A';
-  const posizione = luogo || '';
-  const distanza = km !== undefined ? km : '';
-
-  const payload = {
-    tecnico: tec,
-    data: dataStr,
-    azione: azione,
-    ora: oraStr,
-    posizione: posizione,
-    distanza_aprilia: distanza !== '' ? distanza + ' km' : '',
-    buono_pasto: buonoPasto
-  };
-
-  // Aggiungi al log locale
-  const item = { azione, ora: oraStr, luogo: posizione, km: distanza, buono: buono };
-  log.push(item);
-  ultimaAzione = item;
-  aggiornaStato();
-  aggiornaLog();
-  showToast('✓ ' + azione + ' registrata alle ' + oraStr);
-
-  // Invia a Google Sheets via GET (aggira CORS)
-  var url = SCRIPT_URL +
-    '?tecnico=' + encodeURIComponent(tec) +
-    '&data=' + encodeURIComponent(dataStr) +
-    '&azione=' + encodeURIComponent(azione) +
-    '&ora=' + encodeURIComponent(oraStr) +
-    '&posizione=' + encodeURIComponent(posizione);
-  var img = new Image();
-  img.src = url;
-}
-
-function aggiornaLog() {
-  const list = document.getElementById('log-list');
-  if (log.length === 0) {
-    list.innerHTML = '<div class="log-empty">Nessuna timbratura oggi</div>';
+  if (!tec || !azione) { showToast('⚠ Seleziona nome e azione'); return; }
+  if (azione === 'Inizio pausa' && !luogo) {
+    showToast('⚠ Inserisci dove sei durante la pausa');
+    document.getElementById('pausa-luogo').focus();
     return;
   }
-  list.innerHTML = log.map(function(item) {
-    const cls = item.azione === 'Entrata' ? 'entrata' :
-                item.azione === 'Inizio pausa' ? 'pausa' :
-                item.azione === 'Rientro pausa' ? 'rientro' : 'uscita';
-    let extra = '';
-    if (item.luogo) extra += '<div style="font-size:12px;color:#64748B;margin-top:2px">📍 ' + item.luogo + (item.km !== '' ? ' · ' + item.km + ' km' : '') + '</div>';
 
-    return '<div class="log-item"><div><span class="badge ' + cls + '">' + item.azione + '</span>' + extra + '</div><div class="log-ora">' + item.ora + '</div></div>';
-  }).join('');
+  var btn = document.getElementById('btn-timbra');
+  btn.disabled = true;
+  btn.textContent = 'Invio in corso...';
+
+  var oraStr = ora();
+  var dataOggi = dataBreve();
+
+  var url = SCRIPT_URL +
+    '?tecnico=' + encodeURIComponent(tec) +
+    '&data=' + encodeURIComponent(dataOggi) +
+    '&azione=' + encodeURIComponent(azione) +
+    '&ora=' + encodeURIComponent(oraStr) +
+    '&posizione=' + encodeURIComponent(luogo);
+
+  var img = new Image();
+  img.onload = function() { onSuccess(tec, azione, oraStr); };
+  img.onerror = function() { onSuccess(tec, azione, oraStr); }; // Google Script risponde con errore immagine ma scrive lo stesso
+  img.src = url;
+
+  setTimeout(function() { onSuccess(tec, azione, oraStr); }, 2000);
+}
+
+function onSuccess(tec, azione, oraStr) {
+  var btn = document.getElementById('btn-timbra');
+  showToast('✓ ' + azione + ' registrata alle ' + oraStr);
+  
+  // Reset form
+  document.getElementById('tecnico').value = '';
+  document.getElementById('azione').value = '';
+  document.getElementById('pausa-luogo').value = '';
+  document.getElementById('pausa-box').classList.remove('visible');
+  btn.disabled = true;
+  btn.textContent = 'Timbra';
 }
 
 function showToast(msg) {
-  const t = document.getElementById('toast');
+  var t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(function() { t.classList.remove('show'); }, 2500);
+  setTimeout(function() { t.classList.remove('show'); }, 3000);
 }
 </script>
 </body>
